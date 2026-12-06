@@ -1,0 +1,36 @@
+{
+  "_comment": "Mission simulation settings. Everything here is SIMULATED: the dataset has no GPS, no image footprint and no robot. Values are demo choices, not measurements.",
+  "beach": {
+    "splits": ["val"],
+    "columns": 40,
+    "image_footprint_m": 8.0,
+    "origin_lat": 35.5047,
+    "origin_lon": 11.0622,
+    "origin_note": "Simulated anchor point for the demo map; the dataset's real coordinates are not available.",
+    "seed": 0
+  },
+  "drone": {
+    "speed_m_s": 5.0,
+    "capture_interval_s": 30
+  },
+  "triage": {
+    "accept_conf": 0.5,
+    "review_conf": 0.25
+  },
+  "robot": {
+    "base_x_m": 160.0,
+    "base_y_m": -5.0,
+    "battery_range_m": 1500.0,
+    "bin_capacity": 15,
+    "speed_m_s": 1.0
+  },
+  "priority": {
+    "Glass": 3.0,
+    "Metal": 2.0,
+    "Plastic": 2.0,
+    "Cardboard": 1.0,
+    "Fabric": 1.0,
+    "Other": 1.0,
+    "Wood": 0.5
+  }
+}

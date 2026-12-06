@@ -1,0 +1,36 @@
+# Dataset and derived files (data/raw is read-only, never committed)
+data/
+
+# Model weights and checkpoints
+weights/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+
+# Caches
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+
+# Training / run outputs
+runs/
+outputs/
+wandb/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

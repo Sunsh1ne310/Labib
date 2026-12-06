@@ -1,0 +1,9 @@
+{
+  "_comment": "Internal Labib settings. Not editable from the phone. footprint_* are PLACEHOLDERS until measured with a tape measure at walking height.",
+  "pi": {"host": "pi@100.85.31.6", "remote_dir": "labib", "width": 1640, "height": 1232, "quality": 85},
+  "path": {"lane_spacing_m": 0.7, "speed_m_s": 0.25, "turn_seconds": 3.0, "capture_interval_s": 1.0},
+  "footprint": {"footprint_w_m": 1.0, "footprint_h_m": 0.75, "footprint_measured": false},
+  "registration": {"downscale_width": 320, "min_response": 0.15, "tolerance_m": 0.15},
+  "merge_radius_m": 0.2,
+  "robot": {"battery_range_m": 60.0, "bin_capacity": 5, "speed_m_s": 0.5}
+}

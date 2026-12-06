@@ -1,0 +1,12 @@
+{
+  "name": "Labib",
+  "short_name": "Labib",
+  "description": "Scan a beach, find the litter, send the robot.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3FAF8",
+  "theme_color": "#0F7B5F",
+  "icons": [
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
