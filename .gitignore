@@ -34,3 +34,15 @@ wandb/
 .idea/
 Thumbs.db
 .DS_Store
+*.pptx
+# Generated deliverables (rebuild with scripts/package_deliverables.py)
+deliverables/*.zip
+deliverables/*_coco_dataset.json
+reports/*.html
+
+# App screenshots not used in the report
+reports/figures/app/2_confirm.png
+reports/figures/app/3_detecting.png
+
+# Organizers' challenge spec (their document)
+Challenge_1_Coastal-FoundationSeg_GREENATHON_1.0.pdf

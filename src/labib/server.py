@@ -25,7 +25,7 @@ from src.labib.pi import NoPi, PiCamera, PiError
 
 APP_DIR = ROOT / "app"
 SCANS_DIR = ROOT / "data" / "derived" / "labib" / "scans"
-WEIGHTS = ROOT / "data" / "derived" / "yolo" / "runs" / "main" / "weights" / "best.pt"
+WEIGHTS = ROOT / "data" / "derived" / "yolo" / "runs" / "baseline_bal_s0" / "weights" / "best.pt"
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("image/svg+xml", ".svg")
 
@@ -138,9 +138,36 @@ def make_demo(cfg: dict, out: Path, seed: int = 0) -> dict:
     return scan
 
 
+TAILSCALE = ("tailscale", r"C:\Program Files\Tailscale\tailscale.exe")
+
+
+def funnel_url(run=subprocess.run) -> str | None:
+    """Public https link if a Tailscale Funnel is on for port 443 of this machine, else None."""
+    for exe in TAILSCALE:
+        try:
+            r = run([exe, "funnel", "status", "--json"], capture_output=True, text=True, timeout=5,
+                    stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if r.returncode != 0:
+            return None
+        try:
+            status = json.loads(r.stdout or "{}")
+        except json.JSONDecodeError:
+            return None
+        for hostport, on in (status.get("AllowFunnel") or {}).items():
+            if on and hostport.endswith(":443"):
+                return "https://" + hostport[: -len(":443")]
+        return None
+    return None
+
+
 def _addresses(port: int) -> list[str]:
     out = [f"http://127.0.0.1:{port}"]
-    for exe in ("tailscale", r"C:\Program Files\Tailscale\tailscale.exe"):
+    public = funnel_url()
+    if public:
+        out.insert(0, f"{public}   (public link: anyone can open it)")
+    for exe in TAILSCALE:
         try:
             r = subprocess.run([exe, "ip", "-4"], capture_output=True, text=True, timeout=5)
         except (OSError, subprocess.TimeoutExpired):

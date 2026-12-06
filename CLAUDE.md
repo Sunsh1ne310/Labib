@@ -176,6 +176,7 @@ Done:
 - **Phase 0 — Environment.** `reports/00_environment.md`.
 - **Phase 1 — Dataset audit.** `reports/01_dataset_audit.md`; `base2_clean` split built.
 - **Phase 2 — Detector.** `reports/02_detector.md`: yolo26n-seg, 15 epochs in 1 h, val mask mAP50 0.830 / mAP50-95 0.625. Weights: `data/derived/yolo/runs/main/weights/best.pt`. Train with `--workers 2` (4 workers crashed: paging file, nearly full disk).
+- **Challenge submission (2026-12-06).** Balanced set `base2_bal` (repeat-factor sampling), 3 seeds `baseline_bal_s{0,1,2}` (seed 2 partial, 8 epochs); submitted model and the Labib app's detector: `data/derived/yolo/runs/baseline_bal_s0/weights/best.pt`. Results in `data/derived/experiments/{val,test}_seeds.json` (test used once), Pi benchmarks in `data/derived/export/`, report `reports/Saadoun_report.pdf`, zip `deliverables/Saadoun_deliverables.zip`.
 - **Phase 5 — Verifier.** Built and measured: it does not help (kept-item precision equals the base rate on the held-out half). Result in `reports/02_detector.md`; code removed on 2026-12-06.
 - **Labib phone app** (2026-12-06). Design `docs/superpowers/specs/2026-12-06-labib-phone-app-design.md`, plan `docs/superpowers/plans/2026-12-06-labib-phone-app.md`. Checked: tests, every screen at phone size in headless Edge, a demo scan, and short captures with the real camera.
 

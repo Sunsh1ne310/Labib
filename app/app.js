@@ -194,7 +194,7 @@ function renderHome() {
   if (!(L > 0 && W > 0)) { $("planLanes").textContent = "Enter the size"; $("planTime").textContent = ""; $("planPhotos").textContent = ""; $("planPreview").innerHTML = ""; return; }
   const p = pathInfo(L, W, S.settings);
   $("planLanes").textContent = plural(p.lanes, "lane", "lanes");
-  $("planTime").textContent = `about ${duration(p.total)} of walking`;
+  $("planTime").textContent = `about ${duration(p.total)} of scanning`;
   $("planPhotos").textContent = `about ${p.photos} photos`;
   drawZigzag($("planPreview"), p);
 }
@@ -303,7 +303,7 @@ function renderMap() {
   $("routeToggle").hidden = mode !== "route";
   $("robotHud").hidden = mode !== "robot";
   const pct = Math.round(100 * S.map.matched_share);
-  $("mapNote").textContent = `Positions from walking rules + image matching (${pct}% of photos matched). Not GPS.` +
+  $("mapNote").textContent = `Positions from path rules + image matching (${pct}% of photos matched). Not GPS.` +
     (S.settings.footprint_measured ? "" : " Scale not measured yet: distances are estimates.");
 
   const chips = $("chips"); chips.innerHTML = "";
@@ -474,7 +474,7 @@ function robotLoop() {
     robot.pos = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
   }
   $("robotCount").textContent = `${robot.collected.size} / ${robot.n} collected`;
-  $("robotCharge").textContent = `Simulated · charge ${robot.sortie + 1} of ${Math.max(1, S.route.planner.sorties)}`;
+  $("robotCharge").textContent = `Simulated · charge ${robot.sortie + 1}/${Math.max(1, S.route.planner.sorties)}`;
   if (p >= 1) { robot.done = true; robot.pos = { x: 0, y: 0 }; vibrate(200); renderActions(); }
   drawMap();
   if (!robot.done) requestAnimationFrame(robotLoop);

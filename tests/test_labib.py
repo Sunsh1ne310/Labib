@@ -479,6 +479,34 @@ def test_stop_pauses_at_tap_time(tmp_path, monkeypatch):
     assert times and max(times) <= s["scan"]["elapsed_s"] + 1e-6   # photos after the tap are dropped
 
 
+# ------------------------------------------------------------------ public link (Tailscale Funnel)
+
+def test_funnel_url_reads_status():
+    import json as _json
+    from src.labib.server import funnel_url
+    status = {"AllowFunnel": {"soula.tail5e07c2.ts.net:443": True},
+              "Web": {"soula.tail5e07c2.ts.net:443": {"Handlers": {"/": {"Proxy": "http://127.0.0.1:8000"}}}}}
+    assert funnel_url(run=lambda cmd, **kw: _Done(0, _json.dumps(status))) == "https://soula.tail5e07c2.ts.net"
+
+
+def test_funnel_url_requires_allow_funnel():
+    import json as _json
+    from src.labib.server import funnel_url
+    status = {"Web": {"soula.tail5e07c2.ts.net:443": {}}}          # served privately, not public
+    assert funnel_url(run=lambda cmd, **kw: _Done(0, _json.dumps(status))) is None
+
+
+def test_funnel_url_none_when_cli_fails():
+    from src.labib.server import funnel_url
+
+    def missing(cmd, **kw):
+        raise OSError("not found")
+
+    assert funnel_url(run=missing) is None
+    assert funnel_url(run=lambda cmd, **kw: _Done(1, "", "not logged in")) is None
+    assert funnel_url(run=lambda cmd, **kw: _Done(0, "not json")) is None
+
+
 def test_fuse_falls_back_on_noise(tmp_path):
     import numpy as np
     from src.labib.register import place_frames

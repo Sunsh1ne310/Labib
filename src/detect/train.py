@@ -28,6 +28,10 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--patience", type=int, default=20)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--data", default=str(DATA_YAML), help="dataset yaml (default: base2_clean)")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--optimizer", default="SGD", help="SGD by default: MuSGD (auto) fails on the RTX 3050")
+    parser.add_argument("--lr0", type=float, default=0.01)
     args = parser.parse_args()
 
     from ultralytics import YOLO
@@ -35,9 +39,10 @@ def main() -> int:
     WEIGHTS.mkdir(parents=True, exist_ok=True)
     model = YOLO(str(WEIGHTS / args.model) if (WEIGHTS / args.model).exists() else args.model)
     batch = int(args.batch) if args.batch >= 1 else args.batch
-    model.train(data=str(DATA_YAML), epochs=args.epochs, time=args.hours, batch=batch, imgsz=args.imgsz,
+    model.train(data=args.data, epochs=args.epochs, time=args.hours, batch=batch, imgsz=args.imgsz,
                 workers=args.workers, patience=args.patience, device=0, project=str(RUNS), name=args.name,
-                exist_ok=True, seed=0, deterministic=False, plots=True)
+                exist_ok=True, seed=args.seed, deterministic=False, plots=True,
+                optimizer=args.optimizer, lr0=args.lr0)
     return 0
 
 

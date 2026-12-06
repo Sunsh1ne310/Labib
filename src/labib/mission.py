@@ -31,7 +31,7 @@ SIZE_MSG = "Enter a length (up to 100 m) and a width (up to 50 m) in metres."
 SCAN_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 THUMB_W = 400
 COUNTDOWN_S = 3.0
-SIMULATED = ("Robot and route execution are simulated. Positions come from walking rules + image "
+SIMULATED = ("Robot and route execution are simulated. Positions come from path rules + image "
              "matching, not GPS.")
 
 
